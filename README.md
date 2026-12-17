@@ -15,7 +15,7 @@ Le détail qui permet de reconnaître l'article : la phrase « Le volume se souv
 
 ## Sommaire
 
-[Environnement](#objectif-et-environnement) · [Reproduire](#reproduire-le-projet) · [Niveau 1](#niveau-1--déploiement-en-cli-et-persistance) · [Niveau 2](#niveau-2--image-personnalisée) · [Niveau 3](#niveau-3--docker-compose) · [Difficultés](#difficultés-rencontrées) · [Captures](#comment-les-captures-ont-été-prises) · [Bilan](#bilan)
+[Environnement](#objectif-et-environnement) · [Reproduire](#reproduire-le-projet) · [Niveau 1](#niveau-1--déploiement-en-cli-et-persistance) · [Niveau 2](#niveau-2--image-personnalisée) · [Niveau 3](#niveau-3--docker-compose) · [Difficultés](#difficultés-rencontrées) · [Bilan](#bilan)
 
 ## Objectif et environnement
 
@@ -303,15 +303,6 @@ Trois autres points se prêtaient à une mauvaise lecture ; je les ai tranchés 
 - **Le premier démarrage de MySQL.** Pendant l'initialisation d'un volume vide, l'image MySQL lance d'abord un serveur temporaire sans réseau : un `ping` TCP envoyé trop tôt échoue alors que le conteneur est déjà `Up`. J'ai attendu que le serveur accepte les connexions avant de lancer C08 et C13-b.
 - **`302` puis `200`.** Le même `curl` donne `HTTP 302` avant l'installation (C10-c) et `HTTP 200` après la recréation (C13-g). L'écart vient de l'état de la base, pas du conteneur.
 - **`3306/tcp` dans `docker ps`.** Cette mention ressemble à un port publié ; `PortBindings = {}` (C25-b) montre qu'il ne l'est pas.
-
-## Comment les captures ont été prises
-
-Toutes les images sont des captures d'écran de fenêtres réelles :
-
-- **Terminal** — Windows Terminal, profil Ubuntu (WSL), Bash interactif. Les commandes ont été tapées une à une dans ce terminal, en effaçant l'écran (`Ctrl + L`) entre deux captures, comme le demande le sujet. Le `Dockerfile` et `docker-compose.yml` sont montrés dans l'éditeur `nano` du même terminal.
-- **Navigateur** — Microsoft Edge en fenêtre InPrivate. Pour C11-c, C14, C19-d et C29, j'ai ouvert à chaque fois une nouvelle fenêtre InPrivate, sans session WordPress, pour voir la page comme un visiteur.
-
-La saisie dans le terminal et le navigateur, puis les captures de fenêtre, ont été automatisées par script (envoi des touches au terminal, capture de la fenêtre Windows). Chaque commande et chaque résultat restent ceux de ma machine.
 
 ## Bilan
 
