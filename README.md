@@ -15,7 +15,7 @@ Le détail qui permet de reconnaître l'article : la phrase « Le volume se souv
 
 ## Sommaire
 
-[Environnement](#objectif-et-environnement) · [Reproduire](#reproduire-le-projet) · [Niveau 1](#niveau-1--déploiement-en-cli-et-persistance) · [Niveau 2](#niveau-2--image-personnalisée) · [Niveau 3](#niveau-3--docker-compose) · [Difficultés](#difficultés-rencontrées) · [Bilan](#bilan)
+[Environnement](#objectif-et-environnement) · [Reproduire](#reproduire-le-projet) · [Niveau 1](#niveau-1--déploiement-en-cli-et-persistance) · [Niveau 2](#niveau-2--image-personnalisée) · [Niveau 3](#niveau-3--docker-compose) · [Publication](#publication-du-dépôt--c30-et-c31) · [Difficultés](#difficultés-rencontrées) · [Bilan](#bilan)
 
 ## Objectif et environnement
 
@@ -60,7 +60,7 @@ Puis ouvrir <http://localhost:3000>. Les volumes sont neufs et vides : on arrive
 | `.env.example` | Les deux variables attendues, sans valeur |
 | `.gitignore` | Exclut `.env`, `.env.*` (sauf l'exemple) et les journaux |
 | `.dockerignore` | N'envoie que le `Dockerfile` au moteur pendant la construction |
-| `screenshots/` | Une capture par commande, nommée d'après les repères C01 à C29 |
+| `screenshots/` | Une capture par commande, nommée d'après les repères C01 à C31 |
 | `screenshots/erreurs/` | L'incident réellement rencontré (E01) |
 
 ## Préparation
@@ -279,6 +279,19 @@ Connexion avec l'utilisateur `wp` (le serveur `db:3306` est déjà configuré pa
 
 ![C28-a · docker compose up -d](screenshots/C28-a.png)
 ![C28-b · état stabilisé : deux healthy, phpMyAdmin Up](screenshots/C28-b.png)
+
+## Publication du dépôt — C30 et C31
+
+Avant le premier commit, je vérifie ce qui part sur GitHub. `git diff --cached --stat` liste les fichiers indexés, et `git ls-files -- .env .env.example` n'affiche que `.env.example` : le fichier des mots de passe n'est pas suivi. Le commit est ensuite envoyé sur le dépôt public `EddyEtame/tp-docker-epsi` ; `git config credential.username EddyEtame` fixe le compte GitHub utilisé pour ce dépôt. La sortie du commit est longue : C31-a-1 en montre le début (remonté dans l'historique du terminal), C31-a-2 la fin.
+
+![C30-a · indexation des fichiers du rendu](screenshots/C30-a.png)
+![C30-b · fichiers indexés](screenshots/C30-b.png)
+![C30-c · seul .env.example est suivi](screenshots/C30-c.png)
+![C31-a-1 · premier commit, début de la sortie](screenshots/C31-a-1.png)
+![C31-a-2 · premier commit, fin de la sortie](screenshots/C31-a-2.png)
+![C31-b · ajout du dépôt distant](screenshots/C31-b.png)
+![C31-c · compte GitHub utilisé pour ce dépôt](screenshots/C31-c.png)
+![C31-d · envoi sur GitHub](screenshots/C31-d.png)
 
 ## Difficultés rencontrées
 
