@@ -271,6 +271,8 @@ Connexion avec l'utilisateur `wp` (le serveur `db:3306` est déjà configuré pa
 
 `docker compose down` retire les trois conteneurs et le réseau `epsi-docker-tp_app`. La liste du projet est vide ; les deux volumes externes restent, car `down` sans `--volumes` ne supprime pas de volume, et Compose ne supprime jamais un volume déclaré `external`.
 
+Les commandes de C27 et C28 s'enchaînent sans effacer l'écran : chaque capture garde les précédentes au-dessus. C27-c reprend la commande de C23-c et donne le même résultat, ce qui est attendu : après l'arrêt complet de la pile, les deux volumes sont toujours là.
+
 ![C27-a · docker compose down](screenshots/C27-a.png)
 ![C27-b · projet vide](screenshots/C27-b.png)
 ![C27-c · volumes présents](screenshots/C27-c.png)
